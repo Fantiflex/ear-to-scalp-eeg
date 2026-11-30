@@ -404,6 +404,14 @@ def train_stage1(
             normalized = normalize_batch(batch, stats)
             scalp = normalized["scalp"]
 
+            print("Scalp shape:", scalp.shape)
+            print("NaN:", torch.isnan(scalp).sum().item())
+            print("Inf:", torch.isinf(scalp).sum().item())
+            print("Min:", scalp.min().item())
+            print("Max:", scalp.max().item())
+            print("Mean:", scalp.mean().item())
+            print("Std:", scalp.std().item())
+
             pred, mask = model(
                 scalp,
                 mask_ratio=MASK_RATIO,
